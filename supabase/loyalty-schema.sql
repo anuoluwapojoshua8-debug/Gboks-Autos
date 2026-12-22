@@ -14,8 +14,9 @@
 --     stored status only moves available -> redeemed.
 
 -- Supabase installs extensions into the `extensions` schema. Pin pgcrypto
--- there and put it on the database search_path so gen_random_bytes()
--- resolves in fresh sessions (SQL editor, PostgREST) on a clean setup.
+-- there, put it on the database search_path for fresh sessions, and qualify
+-- call sites as extensions.gen_random_bytes(...) so they resolve regardless
+-- of session search_path. Functions also set search_path = public, extensions.
 create extension if not exists pgcrypto with schema extensions;
 alter database postgres set search_path = public, extensions;
 
@@ -154,7 +155,7 @@ returns text language plpgsql volatile set search_path = public, extensions as $
 declare
   chars constant text := 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
   result text := '';
-  bytes bytea := gen_random_bytes(p_len);
+  bytes bytea := extensions.gen_random_bytes(p_len);
   i int;
 begin
   for i in 1..p_len loop
@@ -294,7 +295,7 @@ begin
   end loop;
 
   insert into public.loyalty_cards(customer_id, card_token)
-  values (v_customer.id, encode(gen_random_bytes(24), 'hex'))
+  values (v_customer.id, encode(extensions.gen_random_bytes(24), 'hex'))
   returning * into v_card;
 
   if v_customer.referred_by is not null then
