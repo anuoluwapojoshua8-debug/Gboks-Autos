@@ -12,12 +12,12 @@ function Logo({ onNavigate }: { onNavigate?: () => void }) {
   // Logo placeholder: swap SVG file in /public when final logo arrives.
   // Single-row brand: icon + stacked text, vertically centered, never wraps.
   return (
-    <Link href="/" onClick={onNavigate} className="flex shrink-0 items-center gap-3" aria-label="GBOKS AUTOS home">
+    <Link href="/" onClick={onNavigate} className="flex shrink-0 items-center gap-3" aria-label={`${SITE.name} home`}>
       <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#111111] text-white dark:bg-white dark:text-[#111111]">
         <Wrench size={20} weight="bold" />
       </span>
       <span className="min-w-0 leading-tight">
-        <span className="block whitespace-nowrap font-display text-base font-bold tracking-tight text-[#111111] dark:text-white">GBOKS AUTOS</span>
+        <span className="block whitespace-nowrap font-display text-base font-bold tracking-tight text-[#111111] dark:text-white">{SITE.name}</span>
         <span className="hidden truncate whitespace-nowrap text-xs font-medium text-[#787774] dark:text-neutral-400 xl:block">
           Lagos • Repair & Service
         </span>
@@ -56,7 +56,7 @@ export function Navbar() {
         <div className="container-x flex items-center justify-between gap-2 py-1.5 text-xs sm:text-[13px]">
           <p className="truncate">
             <span className="mr-2 inline-block h-2 w-2 animate-pulse rounded-full bg-[#346538]" />
-            Mon-Sat open • {SITE.payNote}
+            {SITE.hours[0].days} {SITE.hours[0].time} • {SITE.payNote}
           </p>
           <a href={SITE.phoneHref} className="inline-flex shrink-0 items-center gap-1 font-medium transition-colors duration-200 hover:text-neutral-300">
             <Phone size={13} weight="bold" /> <span className="tnum">{SITE.phone}</span>

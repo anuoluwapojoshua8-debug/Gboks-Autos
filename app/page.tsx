@@ -3,6 +3,7 @@ import { ServicesGrid } from "@/components/home/ServicesGrid";
 import { WhyChooseUs } from "@/components/home/WhyChooseUs";
 import { Testimonials } from "@/components/home/Testimonials";
 import { CtaBanner, IntroSteps } from "@/components/home/Sections";
+import { LoyaltySection } from "@/components/home/LoyaltySection";
 
 export default function HomePage() {
   return (
@@ -13,6 +14,7 @@ export default function HomePage() {
       <IntroSteps />
       <WhyChooseUs />
       <Testimonials />
+      <LoyaltySection />
       <CtaBanner />
     </>
   );

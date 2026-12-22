@@ -1,9 +1,10 @@
 import { GalleryBody } from "@/components/gallery/GalleryBody";
 import { listGallery } from "@/lib/gallery";
+import { SITE } from "@/lib/constants";
 
 export const metadata = {
   title: "Gallery",
-  description: "GBOKS AUTOS workshop in Ikeja, Lagos: bays, repairs and the team at work.",
+  description: `${SITE.name} workshop in Lagos: bays, repairs and the team at work.`,
 };
 
 // Step 6: public Storage bucket when filled, curated seeds otherwise.

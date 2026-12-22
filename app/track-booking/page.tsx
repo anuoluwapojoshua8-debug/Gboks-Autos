@@ -1,9 +1,10 @@
 import { TrackBody } from "@/components/booking/TrackBody";
 import { getServices } from "@/lib/services";
+import { SITE } from "@/lib/constants";
 
 export const metadata = {
   title: "Track Booking",
-  description: "Track, reschedule or cancel a GBOKS AUTOS booking with your reference number.",
+  description: `Track, reschedule or cancel a ${SITE.name} booking with your reference number.`,
 };
 
 // Step 4: ?ref=GBK-XXXXXX deep-links from the booking confirmation.

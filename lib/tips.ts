@@ -70,7 +70,7 @@ export const TIPS: Tip[] = [
     minutes: 3,
     date: "Jun 2026",
     body: [
-      "The sticker says 5,000 km, but a car doing short Ikeja hops in traffic runs hot hours per kilometre. If your trips are short and dusty, change at 5,000 km or 6 months — whichever comes first.",
+      "The sticker says 5,000 km, but a car doing short Lagos hops in traffic runs hot hours per kilometre. If your trips are short and dusty, change at 5,000 km or 6 months — whichever comes first.",
       "Use the grade on the oil cap or manual, not whatever is cheapest at the roadside. The wrong viscosity shows up months later as sludge and tired timing components, long after the saving is forgotten.",
       "Every oil change here includes an OEM or equivalent filter, a drain-plug washer, and a 40-point look-over. The filter matters as much as the oil — a collapsed cheap filter starves the engine it was meant to protect.",
     ],

@@ -34,9 +34,10 @@ import {
   type AdminTeamMember,
 } from "@/lib/admin";
 import { TEAM_TINTS } from "@/lib/team";
+import { LoyaltyAdmin } from "./LoyaltyAdmin";
 import { cn } from "@/lib/cn";
 
-const TABS = ["Bookings", "Complaints", "Quotes", "Reviews", "Services", "Team", "Subscribers", "Slots"] as const;
+const TABS = ["Bookings", "Complaints", "Quotes", "Reviews", "Loyalty", "Win-back", "Services", "Team", "Subscribers", "Slots"] as const;
 type Tab = (typeof TABS)[number];
 
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -157,7 +158,7 @@ export function AdminBody() {
             ? <p role="status" className="rounded-xl bg-[#EDF3EC] px-4 py-3 text-sm font-medium text-[#346538]">Check your inbox for the sign-in link.</p>
             : <>
               <label htmlFor="ad-email" className="mb-1.5 block text-[13px] font-semibold text-[#111111] dark:text-white">Work email</label>
-              <input id="ad-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@gboksautos.ng" autoComplete="email" className="min-h-[48px] w-full rounded-xl border border-[#EAEAEA] bg-white px-4 py-3 text-[15px] dark:border-white/10 dark:bg-charcoal-900 dark:text-white" />
+              <input id="ad-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@yahoo.com" autoComplete="email" className="min-h-[48px] w-full rounded-xl border border-[#EAEAEA] bg-white px-4 py-3 text-[15px] dark:border-white/10 dark:bg-charcoal-900 dark:text-white" />
               {error && <p role="alert" className="mt-3 text-sm font-medium text-[#9F2F2D]">{error}</p>}
               <button type="submit" disabled={authBusy} className="btn-primary mt-4 w-full disabled:opacity-60"><Envelope size={18} weight="bold" /> {authBusy ? "Sending…" : "Email me a link"}</button>
             </>}
@@ -181,7 +182,7 @@ export function AdminBody() {
     );
   }
 
-  const counts = { Bookings: bookings.length, Complaints: complaints.filter((c) => c.status !== "resolved").length, Quotes: quotes.filter((q) => q.status === "received").length, Reviews: reviews.filter((r) => !r.approved).length, Services: servicesAdmin.filter((s) => s.active).length, Team: teamAdmin.filter((m) => m.active).length, Subscribers: subs.length, Slots: slots.filter((s) => s.active).length };
+  const counts: Record<Tab, number | string> = { Bookings: bookings.length, Complaints: complaints.filter((c) => c.status !== "resolved").length, Quotes: quotes.filter((q) => q.status === "received").length, Reviews: reviews.filter((r) => !r.approved).length, Loyalty: "", "Win-back": "", Services: servicesAdmin.filter((s) => s.active).length, Team: teamAdmin.filter((m) => m.active).length, Subscribers: subs.length, Slots: slots.filter((s) => s.active).length };
 
   return (
     <section className="section-pad">
@@ -485,6 +486,10 @@ export function AdminBody() {
             </table>
           </div>
         )}
+
+        {!loading && tab === "Loyalty" && <LoyaltyAdmin mode="loyalty" />}
+
+        {!loading && tab === "Win-back" && <LoyaltyAdmin mode="winback" />}
 
         {!loading && tab === "Slots" && (
           <div className="card mt-4 overflow-x-auto p-0">

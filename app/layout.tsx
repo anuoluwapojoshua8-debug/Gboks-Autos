@@ -17,20 +17,20 @@ import { SITE } from "@/lib/constants";
 export const metadata: Metadata = {
   metadataBase: new URL("https://gboksautos.ng"),
   title: {
-    default: "GBOKS AUTOS - Auto Repair & Servicing in Lagos",
-    template: "%s | GBOKS AUTOS",
+    default: `${SITE.name} - Auto Repair & Servicing in Lagos`,
+    template: `%s | ${SITE.name}`,
   },
   description:
-    "GBOKS AUTOS: trusted auto repair, servicing, diagnostics, brakes, AC & more in Lagos, Nigeria. Book online, fair pricing, quality parts, quick turnaround.",
-  keywords: ["auto repair Lagos", "car service Ikeja", "mechanic Lagos", "GBOKS AUTOS"],
+    `${SITE.name}: trusted auto repair, servicing, diagnostics, brakes, AC & more in Lagos, Nigeria. Book online, fair pricing, quality parts, quick turnaround.`,
+  keywords: ["auto repair Lagos", "car service Lagos", "mechanic Lagos", SITE.name],
   icons: { icon: "/logo.svg" },
   openGraph: {
     type: "website",
     locale: "en_NG",
     siteName: SITE.name,
-    title: "GBOKS AUTOS - Auto Repair & Servicing in Lagos",
+    title: `${SITE.name} - Auto Repair & Servicing in Lagos`,
     description: SITE.tagline,
-    images: [{ url: "/images/og/workshop-og.jpg", width: 1200, height: 630, alt: "Cars parked at the GBOKS AUTOS workshop" }],
+    images: [{ url: "/images/og/workshop-og.jpg", width: 1200, height: 630, alt: `Cars parked at the ${SITE.name} workshop` }],
   },
   robots: { index: true, follow: true },
 };
@@ -44,13 +44,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     description: SITE.tagline,
     address: {
       "@type": "PostalAddress",
-      streetAddress: "14 Allen Avenue, Ikeja",
+      streetAddress: "Phase 2 Extension, Adeniji Adele, YABATECH Staff Quarters",
       addressLocality: "Lagos",
       addressCountry: "NG",
     },
     telephone: SITE.phone,
     email: SITE.email,
-    openingHours: ["Mo-Fr 08:00-18:00", "Sa 09:00-16:00"],
+    openingHours: ["Mo-Sa 08:00-18:00"],
     priceRange: "₦₦",
   };
 

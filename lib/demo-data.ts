@@ -41,7 +41,7 @@ export const STATS = [
 export const CEO = {
   name: "Gbenga Ogunleye",
   title: "Founder & Chief Executive",
-  bio: "Master technician with 12+ years on Nigerian roads, from dealership bays to founding GBOKS AUTOS in Ikeja. Believes every driver deserves a mechanic who explains before charging.",
+  bio: "Master technician with 12+ years on Nigerian roads, from dealership bays to founding GBOKS Auto Resources in Lagos. Believes every driver deserves a mechanic who explains before charging.",
   message:
     "Bring your car as it is, noisy, overheating, or just due for service. We will inspect it like it is our own, quote you honestly, and return old parts with every job. If we would not put our family in it, we will not hand it back to you.",
 };

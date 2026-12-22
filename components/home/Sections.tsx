@@ -23,8 +23,8 @@ export function IntroSteps() {
               One visit, one honest bill.
             </h2>
             <p className="mt-3 max-w-[52ch] text-[15px] leading-[1.6] text-[#787774] dark:text-neutral-300">
-              <strong className="font-semibold text-[#111111] dark:text-white">GBOKS AUTOS</strong> is a
-              full-service workshop in Ikeja, servicing, diagnostics, brakes,
+              <strong className="font-semibold text-[#111111] dark:text-white">{SITE.name}</strong> is a
+              full-service workshop in Lagos, servicing, diagnostics, brakes,
               suspension, AC, electrical, tires, oil change and body work.
             </p>
             <Link href="/booking" className="link-more mt-4">Start a booking →</Link>

@@ -7,6 +7,7 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { Counter } from "@/components/Counter";
 import { Reveal } from "@/components/Reveal";
 import { CtaBanner } from "@/components/home/Sections";
+import { SITE } from "@/lib/constants";
 import { CEO, CERTS, STATS } from "@/lib/demo-data";
 import type { TeamMember } from "@/lib/team";
 
@@ -31,9 +32,9 @@ export function AboutBody({ team }: { team: TeamMember[] }) {
             The workshop Lagos drivers recommend to friends.
           </h1>
           <p className="mt-3 max-w-[56ch] leading-[1.6] text-[#787774] dark:text-neutral-400">
-            GBOKS AUTOS started with one bay, one scanner, and a rule: explain
+            {SITE.name} started with one bay, one scanner, and a rule: explain
             before charging. Today we service thousands of cars a year from our
-            Ikeja workshop. Same rule.
+            Lagos workshop. Same rule.
           </p>
         </div>
       </section>
@@ -54,7 +55,7 @@ export function AboutBody({ team }: { team: TeamMember[] }) {
               />
             </div>
             <figcaption className="tnum border-t border-[#EAEAEA] px-4 py-2.5 text-xs text-[#787774] dark:border-white/10 dark:text-neutral-400">
-              Since 2013. Ikeja, Lagos. The founder&apos;s bay in year one.
+              Since 2013. Lagos, Nigeria. The founder&apos;s bay in year one.
             </figcaption>
           </figure>
           <div>
@@ -62,7 +63,7 @@ export function AboutBody({ team }: { team: TeamMember[] }) {
             <h2 id="story-h" className="mt-2 font-display text-2xl font-bold text-[#111111] dark:text-white sm:text-3xl">Built to fix a trust problem</h2>
             <div className="mt-3 max-w-[62ch] space-y-3 text-[15px] leading-[1.6] text-[#787774] dark:text-neutral-300">
               <p>
-                GBOKS AUTOS was founded in Lagos to fix a trust problem: drivers
+                {SITE.name} was founded in Lagos to fix a trust problem: drivers
                 paying for parts they never saw, for faults never explained. We
                 built the opposite: a workshop where every job starts with an
                 inspection, a photo, and a written quote you approve.
@@ -76,7 +77,7 @@ export function AboutBody({ team }: { team: TeamMember[] }) {
             </div>
             <ol className="mt-5 space-y-2 text-sm">
               {[
-                ["2013", "One-bay workshop opens in Ikeja.", "tag-blue"],
+                ["2013", "One-bay workshop opens in Lagos.", "tag-blue"],
                 ["2018", "Dealer-level diagnostics bay added; 2,000th car serviced.", "tag-green"],
                 ["2024", "Online booking plus WhatsApp photo updates launched.", "tag-yellow"],
               ].map(([y, t, tag]) => (

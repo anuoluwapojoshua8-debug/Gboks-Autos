@@ -11,7 +11,7 @@ export function Footer() {
     <footer className="bg-[#111111] text-neutral-300">
       <div className="container-x grid gap-10 py-12 pb-14 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr]">
         <div>
-          <p className="font-display text-lg font-bold text-white">GBOKS AUTOS</p>
+          <p className="font-display text-lg font-bold text-white">{SITE.name}</p>
           <p className="mt-2 max-w-[52ch] text-sm leading-relaxed">
             Professional auto repair and servicing in {SITE.city}. Fair pricing,
             quality parts, quick turnaround.
@@ -47,10 +47,11 @@ export function Footer() {
           <p className="text-sm font-semibold text-white">Start here</p>
           <ul className="mt-3 space-y-2 text-sm">
             {[...NAV_LINKS.slice(0, 4),
+              { href: "/loyalty", label: "Loyalty card & rewards" },
               { href: "/booking", label: "Book appointment" },
               { href: "/quote", label: "Get a price estimate" },
               { href: "/complaints", label: "Complaints & feedback" },
-            ].slice(0, 7).map((l) => (
+            ].slice(0, 8).map((l) => (
               <li key={l.href + l.label}><Link className="transition-colors duration-200 hover:text-white" href={l.href}>{l.label}</Link></li>
             ))}
           </ul>
@@ -58,7 +59,7 @@ export function Footer() {
       </div>
       <div className="border-t border-white/10">
         <div className="container-x flex flex-col gap-2 py-4 text-xs text-neutral-500 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} GBOKS AUTOS, {SITE.city}. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} {SITE.name}, {SITE.city}. All rights reserved.</p>
           <p className="flex flex-wrap gap-x-4 gap-y-1">
             <Link href="/privacy" className="transition-colors duration-200 hover:text-white">Privacy</Link>
             <Link href="/terms" className="transition-colors duration-200 hover:text-white">Terms</Link>

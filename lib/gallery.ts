@@ -10,7 +10,7 @@ export type GalleryImage = {
 };
 
 const DEMO_GALLERY: GalleryImage[] = [
-  { src: "/images/gallery/workshop-bay-lineup.jpg", caption: "Morning lineup in the Ikeja bay", tag: "workshop", alt: "Classic cars lined up in a row" },
+  { src: "/images/gallery/workshop-bay-lineup.jpg", caption: "Morning lineup in the workshop bay", tag: "workshop", alt: "Classic cars lined up in a row" },
   { src: "/images/gallery/car-on-lift-inspection.jpg", caption: "Underbody check on the lift", tag: "repairs", alt: "Hydraulic lift controls inside a workshop bay" },
   { src: "/images/gallery/engine-service.jpg", caption: "Full service: fluids, filters, 40-point check", tag: "repairs", alt: "V8 engine and running gear close-up" },
   { src: "/images/gallery/diagnostics-obd-scan.jpg", caption: "Dealer-level diagnostics before any quote", tag: "workshop", alt: "OBD-II diagnostic port under a car dashboard" },
@@ -18,11 +18,11 @@ const DEMO_GALLERY: GalleryImage[] = [
   { src: "/images/gallery/ac-service-gauges.jpg", caption: "AC regas, tested cold before handover", tag: "repairs", alt: "Car dashboard with air vents and climate controls" },
   { src: "/images/gallery/crew-workshop-team.jpg", caption: "The crew that signs off your road test", tag: "team", alt: "Two mechanics working on an engine" },
   { src: "/images/gallery/paint-spray-booth.jpg", caption: "Panel beating and oven-baked spray", tag: "repairs", alt: "Bare-metal project car at a restoration shop" },
-  { src: "/images/gallery/road-test-drive.jpg", caption: "Road-tested on Allen Avenue before pickup", tag: "workshop", alt: "Driver point of view on a highway with traffic" },
+  { src: "/images/gallery/road-test-drive.jpg", caption: "Road-tested on Lagos roads before pickup", tag: "workshop", alt: "Driver point of view on a highway with traffic" },
 ];
 
 // Public gallery: live Storage bucket rows first, curated local workshop
-// photos until real GBOKS photos are uploaded to the bucket.
+// photos until real GBOKS Auto Resources photos are uploaded to the bucket.
 export async function listGallery(): Promise<{ images: GalleryImage[]; live: boolean }> {
   if (!supabase) return { images: DEMO_GALLERY, live: false };
   try {

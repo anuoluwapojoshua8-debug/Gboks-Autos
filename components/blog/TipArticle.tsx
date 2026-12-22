@@ -6,6 +6,7 @@ import type { Tip } from "@/lib/tips";
 import { Reveal } from "@/components/Reveal";
 import { CtaBanner } from "@/components/home/Sections";
 import { cn } from "@/lib/cn";
+import { SITE } from "@/lib/constants";
 
 // Client island: Phosphor icons evaluate hooks at module scope and must
 // never load inside a Server Component tree (breaks static prerender).
@@ -21,7 +22,7 @@ export function TipArticle({ tip, prev, next }: { tip: Tip; prev?: Tip; next?: T
             <span aria-hidden className="mx-2 text-neutral-400">/</span> {tip.tag}
           </p>
           <h1 className="serif-display mt-4 text-4xl text-[#111111] dark:text-white sm:text-5xl">{tip.title}</h1>
-          <p className="tnum mt-3 text-sm text-[#787774] dark:text-neutral-400">{tip.minutes} min read • {tip.date} • GBOKS workshop notes</p>
+          <p className="tnum mt-3 text-sm text-[#787774] dark:text-neutral-400">{tip.minutes} min read • {tip.date} • {SITE.name} workshop notes</p>
         </div>
         <div className="section-pad !pt-0">
           <div className="container-x max-w-2xl">

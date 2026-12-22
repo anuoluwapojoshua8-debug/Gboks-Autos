@@ -31,7 +31,7 @@ export function ContactBody() {
     if (name.trim().length < 2) return setError("Enter your name.");
     if (contact.trim().length < 3) return setError("Enter a phone number or email.");
     if (message.trim().length < 10) return setError("Write a sentence or two so we can help.");
-    const text = `Hello GBOKS AUTOS (${topic}). I am ${name.trim()} (${contact.trim()}). ${message.trim()}`;
+    const text = `Hello ${SITE.name} (${topic}). I am ${name.trim()} (${contact.trim()}). ${message.trim()}`;
     window.open(`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
     setSent(true);
   }
@@ -76,7 +76,7 @@ export function ContactBody() {
                 </span>
                 <h2 className="mt-3 font-display font-semibold text-[#111111] dark:text-white">Call the desk</h2>
                 <p className="tnum mt-1 text-sm font-semibold text-[#111111] dark:text-white">{SITE.phone}</p>
-                <p className="tnum mt-1 text-[13px] text-[#787774] dark:text-neutral-400">Mon–Fri 8–6 • Sat 9–4</p>
+                <p className="tnum mt-1 text-[13px] text-[#787774] dark:text-neutral-400">{SITE.hours[0].days} • {SITE.hours[0].time}</p>
                 <a href={SITE.phoneHref} className="link-more mt-3">Call now <ArrowRight size={15} weight="bold" /></a>
               </div>
               <div className="card card-hover">
@@ -100,7 +100,7 @@ export function ContactBody() {
                 </p>
                 <div className="mt-4 grid gap-4 sm:grid-cols-2">
                   <div><label htmlFor="ct-name" className={labelCls}>Your name</label><input id="ct-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Adaeze Okonkwo" autoComplete="name" className={inputCls} /></div>
-                  <div><label htmlFor="ct-contact" className={labelCls}>Phone or email</label><input id="ct-contact" value={contact} onChange={(e) => setContact(e.target.value)} placeholder="0801 234 5678" autoComplete="tel" className={inputCls} /></div>
+                  <div><label htmlFor="ct-contact" className={labelCls}>Phone or email</label><input id="ct-contact" value={contact} onChange={(e) => setContact(e.target.value)} placeholder="0817 362 8341" autoComplete="tel" className={inputCls} /></div>
                   <div className="sm:col-span-2">
                     <label htmlFor="ct-topic" className={labelCls}>Topic</label>
                     <select id="ct-topic" value={topic} onChange={(e) => setTopic(e.target.value)} className={inputCls}>

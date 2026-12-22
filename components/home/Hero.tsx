@@ -19,7 +19,7 @@ export function Hero() {
         <div className="reveal">
           <p className="tag tag-yellow">
             <MapPin size={13} weight="bold" />
-            Ikeja, {SITE.city} • Mon-Sat open
+            {SITE.city} • {SITE.hours[0].time}
           </p>
           <h1 className="serif-display mt-4 text-5xl text-[#111111] dark:text-white sm:text-6xl">
             Fast, honest <em className="pb-1">auto repair</em> you can trust.
@@ -52,7 +52,7 @@ export function Hero() {
               />
             </div>
             <figcaption className="border-t border-[#EAEAEA] px-4 py-2.5 text-xs text-[#787774] dark:border-white/10 dark:text-neutral-400">
-              The Ikeja bay on a weekday morning.
+              The workshop bay on a weekday morning.
             </figcaption>
           </figure>
           <ul className="mt-4 rounded-xl border border-[#EAEAEA] bg-white p-2 dark:border-white/10 dark:bg-charcoal-900">

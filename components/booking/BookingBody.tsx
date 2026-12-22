@@ -163,7 +163,7 @@ export function BookingBody({
               <p className="tnum mt-3 text-xs text-[#787774]">{SITE.payNote}</p>
               <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
                 <Link href={`/track-booking?ref=${refNo}`} className="btn-primary">Track this booking</Link>
-                <a href={`${SITE.whatsappLink}&text=${encodeURIComponent(`Hello GBOKS AUTOS, my booking ref is ${refNo}.`)}`} target="_blank" rel="noreferrer" className="btn-outline">
+                <a href={`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(`Hello ${SITE.name}, my booking ref is ${refNo}.`)}`} target="_blank" rel="noreferrer" className="btn-outline">
                   Confirm on WhatsApp
                 </a>
               </div>

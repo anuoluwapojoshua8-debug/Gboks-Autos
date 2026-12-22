@@ -1,8 +1,9 @@
 import { ContactBody } from "@/components/contact/ContactBody";
+import { SITE } from "@/lib/constants";
 
 export const metadata = {
   title: "Contact Us",
-  description: "Visit GBOKS AUTOS at 14 Allen Avenue, Ikeja, Lagos. Call, WhatsApp or send a message.",
+  description: `Visit ${SITE.name} at ${SITE.address}. Call, WhatsApp or send a message.`,
 };
 
 // Step 7: static info + WhatsApp handoff form. No backend needed.
