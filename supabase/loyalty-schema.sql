@@ -13,7 +13,11 @@
 --   * Coupon status 'expired' is computed on read from expires_at; the
 --     stored status only moves available -> redeemed.
 
-create extension if not exists pgcrypto;
+-- Supabase installs extensions into the `extensions` schema. Pin pgcrypto
+-- there and put it on the database search_path so gen_random_bytes()
+-- resolves in fresh sessions (SQL editor, PostgREST) on a clean setup.
+create extension if not exists pgcrypto with schema extensions;
+alter database postgres set search_path = public, extensions;
 
 -- ---------------------------------------------------------------- tables
 create table if not exists public.loyalty_customers (
@@ -132,7 +136,7 @@ create index if not exists loyalty_attempts_phone_idx
 
 -- ---------------------------------------------------------------- helpers
 create or replace function public.loyalty_normalize_phone(input text)
-returns text language plpgsql immutable set search_path = public as $$
+returns text language plpgsql immutable set search_path = public, extensions as $$
 declare v text;
 begin
   v := regexp_replace(coalesce(input,''), '[\s\-()]', '', 'g');
@@ -146,7 +150,7 @@ begin
 end $$;
 
 create or replace function public.loyalty_random_code(p_len int)
-returns text language plpgsql volatile set search_path = public as $$
+returns text language plpgsql volatile set search_path = public, extensions as $$
 declare
   chars constant text := 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
   result text := '';
@@ -161,7 +165,7 @@ end $$;
 
 create or replace function public.loyalty_audit(
   p_actor uuid, p_action text, p_customer uuid, p_meta jsonb)
-returns void language plpgsql security definer set search_path = public as $$
+returns void language plpgsql security definer set search_path = public, extensions as $$
 begin
   insert into public.loyalty_audit_log(actor_id, action, customer_id, metadata)
   values (p_actor, p_action, p_customer, coalesce(p_meta, '{}'::jsonb));
@@ -171,7 +175,7 @@ create or replace function public.loyalty_issue_coupon(
   p_customer uuid, p_type text, p_cycle int default null,
   p_referral_id uuid default null, p_message_id uuid default null,
   p_oil_mode text default null)
-returns public.loyalty_coupons language plpgsql security definer set search_path = public as $$
+returns public.loyalty_coupons language plpgsql security definer set search_path = public, extensions as $$
 declare
   v_row public.loyalty_coupons;
   v_expires timestamptz := now() + (case when p_type = 'free_inspection'
@@ -205,7 +209,7 @@ begin
 end $$;
 
 create or replace function public.loyalty_coupon_json(c public.loyalty_coupons)
-returns jsonb language sql stable set search_path = public as $$
+returns jsonb language sql stable set search_path = public, extensions as $$
   select jsonb_build_object(
     'id', c.id, 'customer_id', c.customer_id, 'type', c.type, 'code', c.code,
     'status', case
@@ -220,7 +224,7 @@ $$;
 -- ---------------------------------------------------------------- enrolment
 create or replace function public.enroll_loyalty(
   p_phone text, p_name text, p_plate text default null, p_ref_code text default null)
-returns jsonb language plpgsql security definer set search_path = public as $$
+returns jsonb language plpgsql security definer set search_path = public, extensions as $$
 declare
   v_phone text := public.loyalty_normalize_phone(p_phone);
   v_name text := trim(coalesce(p_name,''));
@@ -310,7 +314,7 @@ end $$;
 
 -- ---------------------------------------------------------------- card view
 create or replace function public.get_loyalty_card(p_token text)
-returns jsonb language plpgsql security definer set search_path = public as $$
+returns jsonb language plpgsql security definer set search_path = public, extensions as $$
 declare
   v_card public.loyalty_cards;
   v_cust public.loyalty_customers;
@@ -356,7 +360,7 @@ end $$;
 
 -- Customer-side opt-out (token holder = the customer).
 create or replace function public.set_loyalty_opt_out(p_token text, p_opt_out boolean)
-returns jsonb language plpgsql security definer set search_path = public as $$
+returns jsonb language plpgsql security definer set search_path = public, extensions as $$
 declare v_card public.loyalty_cards;
 begin
   select * into v_card from public.loyalty_cards where card_token = trim(coalesce(p_token,''));
@@ -370,7 +374,7 @@ end $$;
 
 -- ---------------------------------------------------------------- admin
 create or replace function public.admin_search_loyalty(p_query text default '')
-returns jsonb language plpgsql security definer set search_path = public as $$
+returns jsonb language plpgsql security definer set search_path = public, extensions as $$
 declare v_q text := '%' || trim(coalesce(p_query,'')) || '%';
 begin
   if not public.is_admin() then raise exception 'forbidden'; end if;
@@ -401,7 +405,7 @@ begin
 end $$;
 
 create or replace function public.admin_get_loyalty_customer(p_customer_id uuid)
-returns jsonb language plpgsql security definer set search_path = public as $$
+returns jsonb language plpgsql security definer set search_path = public, extensions as $$
 declare v_cust public.loyalty_customers; v_card public.loyalty_cards; v_cycle int;
 begin
   if not public.is_admin() then raise exception 'forbidden'; end if;
@@ -454,7 +458,7 @@ end $$;
 create or replace function public.admin_add_stamp(
   p_customer_id uuid, p_payment_method text, p_service_type text,
   p_override_reason text default null)
-returns jsonb language plpgsql security definer set search_path = public as $$
+returns jsonb language plpgsql security definer set search_path = public, extensions as $$
 declare
   v_cust public.loyalty_customers;
   v_card public.loyalty_cards;
@@ -551,7 +555,7 @@ begin
 end $$;
 
 create or replace function public.admin_redeem_coupon(p_code text)
-returns jsonb language plpgsql security definer set search_path = public as $$
+returns jsonb language plpgsql security definer set search_path = public, extensions as $$
 declare
   v_coupon public.loyalty_coupons;
   v_cust public.loyalty_customers;
@@ -579,7 +583,7 @@ begin
 end $$;
 
 create or replace function public.admin_list_winback()
-returns jsonb language plpgsql security definer set search_path = public as $$
+returns jsonb language plpgsql security definer set search_path = public, extensions as $$
 begin
   if not public.is_admin() then raise exception 'forbidden'; end if;
   return coalesce((
@@ -604,7 +608,7 @@ begin
 end $$;
 
 create or replace function public.admin_mark_winback_sent(p_customer_id uuid)
-returns jsonb language plpgsql security definer set search_path = public as $$
+returns jsonb language plpgsql security definer set search_path = public, extensions as $$
 declare
   v_cust public.loyalty_customers;
   v_msg public.loyalty_messages;
@@ -638,7 +642,7 @@ begin
 end $$;
 
 create or replace function public.admin_set_oil_mode(p_mode text)
-returns jsonb language plpgsql security definer set search_path = public as $$
+returns jsonb language plpgsql security definer set search_path = public, extensions as $$
 begin
   if not public.is_admin() then raise exception 'forbidden'; end if;
   if p_mode not in ('labour_only','full_free') then raise exception 'invalid_mode'; end if;
@@ -649,7 +653,7 @@ begin
 end $$;
 
 create or replace function public.admin_get_loyalty_settings()
-returns jsonb language plpgsql security definer set search_path = public as $$
+returns jsonb language plpgsql security definer set search_path = public, extensions as $$
 begin
   if not public.is_admin() then raise exception 'forbidden'; end if;
   return (select jsonb_build_object('oil_change_mode', oil_change_mode)
@@ -657,7 +661,7 @@ begin
 end $$;
 
 create or replace function public.admin_set_loyalty_opt_out(p_customer_id uuid, p_opt_out boolean)
-returns jsonb language plpgsql security definer set search_path = public as $$
+returns jsonb language plpgsql security definer set search_path = public, extensions as $$
 begin
   if not public.is_admin() then raise exception 'forbidden'; end if;
   update public.loyalty_customers set whatsapp_opt_out = p_opt_out where id = p_customer_id;
